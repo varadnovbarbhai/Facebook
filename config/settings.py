@@ -30,7 +30,7 @@ SECRET_KEY = "django-insecure-outg$-gv)^aogsrv(k()dx^o^sw8x%&^u+wb$2#car!ctkugg8
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "True") == "True"
 
-ALLOWED_HOSTS = ["facebook-zxmc.onrender.com"]
+ALLOWED_HOSTS = ["facebook-zxmc.onrender.com","localhost","127.0.0.1"]
 
 
 # Application definition
@@ -143,3 +143,7 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = "accounts.User"
+
+AUTHENTICATION_BACKENDS = [
+    "accounts.backends.UsernameOrEmailBackend",
+]
